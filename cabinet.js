@@ -6,6 +6,7 @@ function normalizeStudyEntries(x){return Array.isArray(x)?x.slice(-600).filter(e
 state.sessions=normalizeStudyEntries(state.sessions);
 state.weeklyGoal=Number.isInteger(state.weeklyGoal)&&state.weeklyGoal>=1&&state.weeklyGoal<=28?state.weeklyGoal:5;
 function renderDashboard(){
+ renderProfileHeader();
  const now=new Date(),today=studyDate(now),wstart=new Date(now.getFullYear(),now.getMonth(),now.getDate()-((now.getDay()+6)%7));const week=studyDate(wstart),old=studyShift(-29);
  const entries=normalizeStudyEntries(state.sessions).filter(e=>e.day<=today);
  const weekly=entries.filter(e=>e.day>=week);
@@ -24,7 +25,7 @@ function renderDashboard(){
  $('studyGoalText').textContent=weekly.length+' із '+state.weeklyGoal+' занять цього тижня';
  const plot=Array.from({length:7},(_,i)=>{const day=studyShift(i-6);return {day,value:entries.filter(e=>e.day===day).reduce((a,e)=>a+e.minutes,0)}});
  const max=Math.max(30,...plot.map(e=>e.value)),names=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
- $('studyChart').innerHTML=plot.map(e=>{const day=new Date(e.day+'T12:00:00');return '<div class="study-chart-col" title="'+safe(e.day+': '+e.value+' хв')+'"><span>'+e.value+'</span><div class="study-chart-track"><div class="study-chart-fill" style="height:'+Math.max(2,e.value/max*100)+'%"></div></div><b>'+names[day.getDay()]+'</b></div>'}).join('');
+ $('studyChart').innerHTML=plot.map(e=>{const day=new Date(e.day+'T12:00:00');return '<div class="study-chart-col" title="'+safe(e.day+': '+e.value+' хв')+'"><span>'+e.value+'</span><div class="study-chart-track"><div class="study-chart-fill" style="height:'+(e.value?Math.max(2,e.value/max*100):0)+'%"></div></div><b>'+names[day.getDay()]+'</b></div>'}).join('');
  $('studyRecent').innerHTML=entries.length?entries.slice().sort((a,b)=>b.day.localeCompare(a.day)).slice(0,5).map(e=>'<div class="study-recent-row"><span><b>'+safe(e.subject)+'</b><small>'+safe(e.day)+' · '+e.minutes+' хв</small></span><button type="button" class="study-delete" data-remove-study="'+safe(e.id)+'" aria-label="Видалити заняття">'+iconSvg('trash',18)+'</button></div>').join(''):'<p>Тут з’являться твої заняття після першого запису.</p>';
 }
 $('addStudySession').addEventListener('click',()=>{
@@ -45,3 +46,39 @@ $('studyRecent').addEventListener('click',e=>{
  if(save()){renderDashboard();toast('Заняття видалено')}
 });
 renderDashboard();
+function renderProfileHeader(){
+ const name=typeof state.name==='string'?state.name.trim():'';
+ const initials=name.split(/\s+/u).filter(Boolean).slice(0,2).map(part=>Array.from(part)[0]).join('').toLocaleUpperCase('uk')||'В';
+ $('profileAvatar').textContent=initials;
+ $('profileName').textContent=name||'Майбутній студент';
+ $('profileGrade').textContent=state.grade||'Клас не вказано';
+ $('profileGoal').textContent=state.goal||'Напрям не обрано';
+ $('profileSavedCount').textContent=state.favorites.length;
+ $('avatar').textContent=initials;
+}
+function showProfileTab(name,focus=false){
+ const tabs=Array.from(document.querySelectorAll('[data-profile-tab]'));
+ if(!tabs.some(tab=>tab.dataset.profileTab===name))return;
+ tabs.forEach(tab=>{
+  const active=tab.dataset.profileTab===name;
+  tab.setAttribute('aria-selected',String(active));
+  tab.tabIndex=active?0:-1;
+  $(tab.getAttribute('aria-controls')).hidden=!active;
+  if(active&&focus)tab.focus();
+ });
+}
+const profileTabs=Array.from(document.querySelectorAll('[data-profile-tab]'));
+profileTabs.forEach((tab,index)=>{
+ tab.addEventListener('click',()=>showProfileTab(tab.dataset.profileTab));
+ tab.addEventListener('keydown',e=>{
+  let next=index;
+  if(e.key==='ArrowRight')next=(index+1)%profileTabs.length;
+  else if(e.key==='ArrowLeft')next=(index+profileTabs.length-1)%profileTabs.length;
+  else if(e.key==='Home')next=0;
+  else if(e.key==='End')next=profileTabs.length-1;
+  else return;
+  e.preventDefault();showProfileTab(profileTabs[next].dataset.profileTab,true);
+ });
+});
+$('editProfile').addEventListener('click',()=>{fillInputs();showProfileTab('settings');$('myName').focus()});
+document.querySelectorAll('[data-profile-open]').forEach(btn=>btn.addEventListener('click',()=>showProfileTab(btn.dataset.profileOpen,true)));
