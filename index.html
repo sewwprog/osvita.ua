@@ -398,8 +398,49 @@ small{font-size:14px}
  #view-specialties .direction-title{font-size:16px}
 }
 @media(max-width:340px){#view-specialties .direction-actions{grid-template-columns:1fr}}
+/* University comparison: accessible and responsive */
+#view-compare .compare-heading .page-title{margin:0 0 6px}
+#view-compare .compare-heading .sub{margin:0 0 20px}
+#view-compare .compare-controls{display:grid;gap:14px;background:white;border:1px solid var(--border);border-radius:12px;padding:16px}
+#view-compare .compare-selectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#view-compare .compare-field{display:grid;gap:6px;min-width:0}
+#view-compare .compare-field label{font-size:14px;color:var(--muted);font-weight:700}
+#view-compare .compare-field select{min-width:0;width:100%;height:44px;padding:0 8px;background:white;border:1px solid #d9e2ed;border-radius:8px;color:var(--text);font-size:14px;text-overflow:ellipsis}
+#view-compare .compare-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#view-compare .compare-toggle{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;color:var(--muted)}
+#view-compare .compare-toggle input{width:18px;height:18px;accent-color:var(--blue)}
+#view-compare .compare-reset{display:flex;gap:6px;align-items:center;min-height:44px;padding:0;background:none;color:var(--blue);font-weight:700}
+#view-compare .compare-status{color:var(--muted);font-size:14px;margin:14px 0 10px}
+#view-compare .compare-table-wrap{overflow:auto;max-width:100%;border:1px solid var(--border);border-radius:12px;background:white}
+#view-compare .compare-table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;font-size:14px}
+#view-compare .compare-table th,#view-compare .compare-table td{padding:13px;text-align:left;vertical-align:top;border-bottom:1px solid var(--border);border-right:1px solid var(--border);overflow-wrap:anywhere;line-height:1.6}
+#view-compare .compare-table tr>*:last-child{border-right:0}
+#view-compare .compare-table tbody tr:last-child>*{border-bottom:0}
+#view-compare .compare-table thead th{background:#f8fafc;color:var(--text);font-weight:800}
+#view-compare .compare-table th:first-child{width:24%;position:sticky;left:0;z-index:1;background:#f8fafc;color:#445771}
+#view-compare .compare-table thead th:first-child{z-index:2}
+#view-compare .compare-table tbody th{font-weight:700}
+#view-compare .compare-table .compare-section th{position:static;width:auto;padding:9px 13px;background:#edf3ff;color:#2858d9;font-weight:800}
+#view-compare .compare-uni-name{display:block;font-size:14px;line-height:1.5;margin-top:4px}
+#view-compare .compare-uni-short{font-size:17px;color:var(--blue);font-weight:800}
+#view-compare .compare-stat{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.3}
+#view-compare .compare-table small{display:block;font-size:14px;color:var(--muted);margin-top:4px;font-weight:400}
+#view-compare .compare-table a,#view-compare .compare-sources a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+#view-compare .compare-empty{padding:32px 16px;background:white;border:1px dashed var(--border);border-radius:12px;text-align:center;color:var(--muted)}
+#view-compare .compare-empty h2{font-size:17px;color:var(--text);margin:0 0 8px}
+#view-compare .compare-empty p{margin:0}
+#view-compare .compare-sources{margin-top:24px;background:white;border:1px solid var(--border);border-radius:12px;padding:18px}
+#view-compare .compare-sources h2{font-size:17px;margin:0 0 8px}
+#view-compare .compare-sources p{color:var(--muted);margin:8px 0 13px;line-height:1.7}
+#view-compare .compare-source-row{display:grid;grid-template-columns:145px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--border);line-height:1.65;color:var(--muted)}
+#view-compare .compare-source-row b{color:var(--text)}
+#view-compare .compare-sources .compare-caveat{border-top:1px solid var(--border);padding-top:12px}
+#view-compare .compare-sources .compare-updated{margin:0}
+@media(max-width:850px){#view-compare .compare-selectors{grid-template-columns:1fr}}
+@media(max-width:750px){.bottomnav{grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:3px}.bottomnav button{font-size:14px;letter-spacing:-.3px;padding-inline:0}#view-compare .compare-controls,#view-compare .compare-sources{padding:12px}#view-compare .compare-table th,#view-compare .compare-table td{padding:10px}#view-compare .compare-table{min-width:500px}#view-compare .compare-table[data-count="3"]{min-width:660px}#view-compare .compare-table th:first-child{width:130px}#view-compare .compare-source-row{grid-template-columns:1fr;gap:4px}}
+@media(max-width:370px){.bottomnav button{letter-spacing:-.65px}.bottomnav button[data-view="compare"]{overflow-wrap:anywhere}}
 </style></head><body>
-<a class="skip-link" href="#mainContent">Перейти до основного вмісту</a><div class="shell"><aside class="side"><a class="brand" href="#home" data-view="home"><span class="brandicon" data-icon="graduation" data-icon-size="24"></span>Вступ<span>ай.</span></a><div><nav class="navlist" id="desktopNav"><button class="navbtn active" data-view="home"><span class="ico" data-icon="home"></span>Головна</button><button class="navbtn" data-view="universities"><span class="ico" data-icon="building"></span>Університети</button><button class="navbtn" data-view="specialties"><span class="ico" data-icon="layers"></span>Спеціальності</button><button class="navbtn" data-view="cabinet"><span class="ico" data-icon="user"></span>Профіль</button></nav></div></aside>
+<a class="skip-link" href="#mainContent">Перейти до основного вмісту</a><div class="shell"><aside class="side"><a class="brand" href="#home" data-view="home"><span class="brandicon" data-icon="graduation" data-icon-size="24"></span>Вступ<span>ай.</span></a><div><nav class="navlist" id="desktopNav"><button class="navbtn active" data-view="home"><span class="ico" data-icon="home"></span>Головна</button><button class="navbtn" data-view="universities"><span class="ico" data-icon="building"></span>Університети</button><button class="navbtn" data-view="specialties"><span class="ico" data-icon="layers"></span>Спеціальності</button><button class="navbtn" data-view="compare"><span class="ico" data-icon="compare"></span>Порівняння</button><button class="navbtn" data-view="cabinet"><span class="ico" data-icon="user"></span>Профіль</button></nav></div></aside>
 <div class="main"><header class="top"><div class="crumb">Вступай / <b id="breadcrumb">Головна</b></div><div class="topright"><span class="date">Навчальний проєкт · 2026</span><button class="avatar" data-view="cabinet" id="avatar" aria-label="Мій кабінет">В</button></div></header>
 <main class="content" id="mainContent" tabindex="-1">
 <section class="view active" id="view-home"><div class="welcome"><div><h1>Привіт, <span id="heroName">майбутній студенте</span>!</h1><p>Університети, спеціальності та власний план вступу — усе в одному зручному просторі.</p><button class="btn" data-view="universities">Знайти університет <span data-icon="arrow" data-icon-size="16"></span></button></div></div>
@@ -429,6 +470,28 @@ small{font-size:14px}
  <div class="direction-grid" id="specialtiesGrid"></div>
  <p class="direction-note"><span data-icon="info" data-icon-size="18"></span><span>Це загальні напрями для вибору професії, а не офіційний перелік спеціальностей. Точні освітні програми та умови вступу перевіряй у <a class="source-link" href="https://vstup.edbo.gov.ua/" target="_blank" rel="noopener noreferrer">ЄДЕБО</a>.</span></p>
 </section>
+<section class="view" id="view-compare">
+ <header class="compare-heading"><h1 class="page-title">Порівняння університетів</h1><p class="sub">Обери два або три заклади та порівняй їх за опублікованими показниками.</p></header>
+ <div class="compare-controls">
+  <div class="compare-selectors">
+   <div class="compare-field"><label for="compareA">Університет 1</label><select id="compareA"></select></div>
+   <div class="compare-field"><label for="compareB">Університет 2</label><select id="compareB"></select></div>
+   <div class="compare-field"><label for="compareC">Університет 3 (необов’язково)</label><select id="compareC"></select></div>
+  </div>
+  <div class="compare-tools"><label class="compare-toggle"><input type="checkbox" id="compareDifferences"> Лише відмінності</label><button type="button" class="compare-reset" id="compareReset"><span data-icon="x" data-icon-size="16"></span>Скинути вибір</button></div>
+ </div>
+ <div class="compare-status" id="compareStatus" role="status"></div>
+ <div id="compareOutput"></div>
+ <section class="compare-sources" aria-label="Джерела і методологія">
+  <h2>Джерела даних</h2>
+  <p>Рейтинги — це позиції у конкретних дослідженнях, а не оцінка якості кожної освітньої програми. Менше число означає вище місце лише у відповідному рейтингу.</p>
+  <div class="compare-source-row"><b>Рейтинги 2026</b><span>Консолідований рейтинг Освіта.ua, 07.07.2026. Складові: Топ-200 Україна, Scopus та рейтинг за НМТ контрактників 2025 року. <a href="https://osvita.ua/vnz/rating/51741/" target="_blank" rel="noopener noreferrer">Переглянути таблицю</a> · <a href="https://osvita.ua/vnz/rating/25752/" target="_blank" rel="noopener noreferrer">Методика</a></span></div>
+  <div class="compare-source-row"><b>Вступ 2025</b><span>Вступ.ОСВІТА.UA, дані ЄДЕБО станом на 21.10.2025: середній бал НМТ та кількість зарахованих на контракт на перший курс бакалаврату (або медичного, фармацевтичного чи ветеринарного магістрату) після повної загальної середньої освіти. Денна й заочна форми. <a href="https://osvita.ua/vnz/rating/vstup-osvita/59045/" target="_blank" rel="noopener noreferrer">Переглянути дані</a></span></div>
+  <div class="compare-source-row"><b>Державний реєстр</b><span><a href="https://registry.edbo.gov.ua/" target="_blank" rel="noopener noreferrer">Реєстр ЄДЕБО</a> — код закладу, офіційна інформація та освітні програми. Посилання для кожного університету є в таблиці.</span></div>
+  <p class="compare-caveat">Середній бал НМТ не є прохідним балом. Вартість, бюджетні місця, прохідні бали, гуртожитки та пропозиції конкретного року не підставляються без підтверджених даних. <a href="https://vstup.edbo.gov.ua/" target="_blank" rel="noopener noreferrer">Актуальні конкурсні пропозиції</a>.</p>
+  <p class="compare-updated">Джерела перевірено 11.12.2026. Показники історичні, автоматичної синхронізації немає.</p>
+ </section>
+</section>
 <section class="view" id="view-cabinet">
 <h1 class="page-title profile-page-title">Мій профіль</h1>
 <section class="profile-header" aria-label="Особиста інформація"><div class="profile-accent"></div><div class="profile-identity"><div class="profile-avatar" id="profileAvatar" aria-hidden="true">В</div><div class="profile-identity-text"><h2 id="profileName">Майбутній студент</h2><div class="profile-meta"><span><span data-icon="school" data-icon-size="18"></span><span id="profileGrade">Клас не вказано</span></span><span><span data-icon="graduation" data-icon-size="18"></span><span id="profileGoal">Напрям не обрано</span></span></div></div><button type="button" class="btn secondary profile-edit" id="editProfile"><span data-icon="settings" data-icon-size="18"></span>Редагувати профіль</button></div></section>
@@ -453,7 +516,7 @@ small{font-size:14px}
 <section class="profile-pane" id="profile-pane-settings" role="tabpanel" aria-labelledby="profile-tab-settings" hidden><h2 class="profile-section-title">Налаштування профілю</h2><div class="profile-settings-grid"><section class="panel profile-settings-card"><h3>Особиста інформація</h3><p>Ці дані бачиш тільки ти.</p><form id="profileForm"><div class="field"><label for="myName">Ім’я або нікнейм</label><input id="myName" maxlength="40" placeholder="Наприклад, Макс" autocomplete="nickname"></div><div class="field"><label for="myGrade">Клас</label><select id="myGrade"><option value="">Не обрано</option><option>9 клас</option><option>10 клас</option><option>11 клас</option><option>Випускник</option></select></div><div class="field"><label for="myGoal">Напрям навчання</label><select id="myGoal"><option value="">Ще обираю</option></select></div><button class="btn" id="saveProfile" type="submit"><span data-icon="check" data-icon-size="18"></span>Зберегти зміни</button></form></section><section class="panel profile-settings-card"><h3>Дані та приватність</h3><p>Профіль зберігається у браузері без реєстрації. Це не державний електронний кабінет. Зроби резервну копію перед очищенням даних браузера.</p><div class="profile-data-actions"><button class="btn secondary" id="exportProfile" type="button"><span data-icon="download" data-icon-size="18"></span>Завантажити копію</button><button class="btn secondary" id="importProfile" type="button"><span data-icon="upload" data-icon-size="18"></span>Відновити з копії</button><input id="importFile" type="file" accept=".json,application/json" hidden></div><div class="profile-danger"><h3>Очищення профілю</h3><p>Видалить особисті дані, заняття, обрані заклади та план вступу з цього браузера.</p><button class="btn profile-danger-btn" id="resetProfile" type="button"><span data-icon="trash" data-icon-size="18"></span>Видалити локальні дані</button></div></section></div></section>
 </section>
 <footer class="site-footer"><span>© 2026 Вступай · Навчальний освітній проєкт</span><span>Інформація довідкова, не замінює офіційні правила вступу.</span></footer></main></div></div>
-<nav class="bottomnav" aria-label="Навігація"><button class="active" data-view="home"><span data-icon="home"></span>Головна</button><button data-view="universities"><span data-icon="building"></span>ЗВО</button><button data-view="specialties"><span data-icon="layers"></span>Напрями</button><button data-view="cabinet"><span data-icon="user"></span>Профіль</button></nav>
+<nav class="bottomnav" aria-label="Навігація"><button class="active" data-view="home"><span data-icon="home"></span>Головна</button><button data-view="universities"><span data-icon="building"></span>ЗВО</button><button data-view="specialties"><span data-icon="layers"></span>Напрями</button><button data-view="compare"><span data-icon="compare"></span>Порівняти</button><button data-view="cabinet"><span data-icon="user"></span>Профіль</button></nav>
 <div class="modalback" id="modalBack" role="presentation"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1"><div class="modal-head"><div><div class="eyebrow" id="modalEyebrow">ДЕТАЛІ</div><h2 id="modalTitle"></h2></div><button class="close" id="modalClose" aria-label="Закрити"><span data-icon="x"></span></button></div><div id="modalBody"></div></section></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 'use strict';
@@ -484,6 +547,206 @@ const raw=[
 ['Івано-Франківський національний медичний університет','Івано-Франківськ','ІФНМУ','Медицина']
 ];
 const universities=raw.map((r,id)=>({id,name:r[0],city:r[1],abbr:r[2],fields:r[3].split(',')}));
+/* [EDBO code, consolidated 2026 rank, Top-200 rank, Scopus rank, mean NMT 2025, contract entrants 2025].
+Sources: https://osvita.ua/vnz/rating/51741/ (2026-07-07);
+https://osvita.ua/vnz/rating/vstup-osvita/59045/ (data as of 2025-10-21);
+https://registry.edbo.gov.ua/ (checked 2026-12-11).
+Uzhhorod: historical data belong to predecessor 207, not successor 7643. */
+const comparisonFacts={
+ "КПІ": [
+  174,
+  "4",
+  3,
+  5,
+  146.47,
+  1692
+ ],
+ "КНУ": [
+  41,
+  "1",
+  2,
+  1,
+  155.87,
+  3158
+ ],
+ "НаУКМА": [
+  79,
+  "10",
+  16,
+  29,
+  159.81,
+  904
+ ],
+ "НУЛП": [
+  97,
+  "3",
+  1,
+  8,
+  147.64,
+  3893
+ ],
+ "ЛНУ": [
+  282,
+  "2",
+  5,
+  4,
+  155.4,
+  3637
+ ],
+ "ХНУРЕ": [
+  92,
+  "44–46",
+  28,
+  28,
+  139.09,
+  245
+ ],
+ "ХПІ": [
+  104,
+  "19–20",
+  13,
+  15,
+  140.66,
+  748
+ ],
+ "ХНУ": [
+  62,
+  "5",
+  6,
+  2,
+  143.92,
+  1958
+ ],
+ "ОНУ": [
+  28,
+  "11",
+  12,
+  6,
+  145.71,
+  881
+ ],
+ "ОП": [
+  5754,
+  "49",
+  50,
+  52,
+  138.88,
+  594
+ ],
+ "ДНУ": [
+  111,
+  "21",
+  17,
+  18,
+  139.53,
+  1030
+ ],
+ "ДП": [
+  36,
+  "23",
+  8,
+  32,
+  140.25,
+  877
+ ],
+ "ЧНУ": [
+  61,
+  "7",
+  10,
+  10,
+  146.18,
+  2333
+ ],
+ "ПНУ": [
+  341,
+  "6",
+  7,
+  9,
+  143.68,
+  2546
+ ],
+ "НУВГП": [
+  9,
+  "25",
+  11,
+  33,
+  138.83,
+  1118
+ ],
+ "РДГУ": [
+  40,
+  "132",
+  126,
+  142,
+  137.75,
+  425
+ ],
+ "ВНУ": [
+  44,
+  "15–16",
+  21,
+  35,
+  145.13,
+  1458
+ ],
+ "ТНТУ": [
+  166,
+  "53",
+  42,
+  56,
+  138.64,
+  428
+ ],
+ "ВНТУ": [
+  137,
+  "31",
+  31,
+  40,
+  140.43,
+  908
+ ],
+ "СумДУ": [
+  168,
+  "13–14",
+  4,
+  3,
+  142.5,
+  416
+ ],
+ "ЗНУ": [
+  73,
+  "50",
+  38,
+  78,
+  138.77,
+  797
+ ],
+ "УжНУ": [
+  7643,
+  "12",
+  18,
+  19,
+  142.13,
+  1656
+ ],
+ "НМУ": [
+  149,
+  "9",
+  14,
+  12,
+  156.42,
+  601
+ ],
+ "ІФНМУ": [
+  285,
+  "37",
+  61,
+  62,
+  151.15,
+  332
+ ]
+};
+const comparisonNames={'ПНУ':'Карпатський національний університет імені Василя Стефаника','УжНУ':'Ужгородський університет'};
 const catalogPhotos={
  "0": {
   "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Kyiv_Politechnic_university_Ukraine.jpg/250px-Kyiv_Politechnic_university_Ukraine.jpg",
@@ -543,11 +806,12 @@ return '<div class="uni-cover"><span class="covericon">'+iconSvg('graduation',28
 +'<h3 class="detail-h">На що звернути увагу перед вступом</h3><div class="admissions-grid"><div><b>Конкурсний бал</b><p>Залежить від предметних коефіцієнтів, спеціальності та правил вступного року.</p></div><div><b>Бюджет і контракт</b><p>Кількість місць, конкурс і вартість навчання залежать від конкретної пропозиції.</p></div><div><b>Форма навчання</b><p>Уточнюй очну, заочну чи іншу доступну форму саме для обраної програми.</p></div><div><b>Підготовка</b><p>Порівняй предмети НМТ, умови відбору й свої навчальні інтереси.</p></div></div>'
 +'<div class="info">'+iconSvg('info',18)+' <span><strong>Дані для ознайомлення.</strong> Цей профіль не є офіційним довідником. Сайт не отримує онлайн конкурсних пропозицій ЄДЕБО, тому конкретні прохідні бали, вартість і кількість місць тут не зазначені. Перевір їх у правилах прийому відповідного року.</span></div>'
 +'<div class="twobtn"><a class="btn secondary" href="https://vstup.edbo.gov.ua/" target="_blank" rel="noopener noreferrer">Офіційні дані про вступ <span data-icon="external" data-icon-size="16"></span></a></div>'
-+'<div class="twobtn"><button class="btn" data-modal-fav="'+u.id+'">'+iconSvg('heart',16)+(state.favorites.includes(u.id)?' Прибрати з обраних':' Зберегти університет')+'</button></div>';
++'<div class="twobtn"><button class="btn" data-modal-fav="'+u.id+'">'+iconSvg('heart',16)+(state.favorites.includes(u.id)?' Прибрати з обраних':' Зберегти університет')+'</button><button type="button" class="btn secondary" data-compare-uni="'+u.id+'">'+iconSvg('compare',18)+' Порівняти</button></div>';
 }
 
 
 const icons={
+compare:'<path d="M4 19V5m0 14h16M9 15V9m5 6V5m5 10v-3"/>' ,
 x:'<path d="m6 6 12 12M18 6 6 18"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',
 trash:'<path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>',
@@ -609,7 +873,7 @@ const a=document.createElement('a');a.href=url;a.download='vstupay-profile.json'
 toast('Резервну копію завантажено');
 }
 let toastTimer;function toast(message){$('toast').textContent=message;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2600)}
-const viewNames={home:'Головна',universities:'Університети',specialties:'Спеціальності',cabinet:'Мій профіль'};
+const viewNames={home:'Головна',universities:'Університети',specialties:'Спеціальності',compare:'Порівняння',cabinet:'Мій профіль'};
 function isView(name){return Object.prototype.hasOwnProperty.call(viewNames,name)}
 function navigate(name,mode='push'){if(!isView(name))name='home';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===name;b.classList.toggle('active',active);if(b.closest('nav')){if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});$('breadcrumb').textContent=viewNames[name];if(location.hash!=='#'+name){if(mode==='replace')history.replaceState(null,'','#'+name);else history.pushState(null,'','#'+name)}window.scrollTo({top:0,behavior:'instant'});render()}
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-view]');if(btn){e.preventDefault();navigate(btn.dataset.view)}});
@@ -665,6 +929,59 @@ function directionCard(s){
  const name=s[0],count=directionCount(name);
  return '<article class="direction-card"><div class="direction-card-head"><span class="direction-icon">'+iconSvg(specIcons[name],24)+'</span><div><h2 class="direction-title"><button type="button" data-spec="'+safe(name)+'">'+safe(name)+'</button></h2><span class="direction-count">'+directionCountLabel(count)+'</span></div></div><p class="direction-description">'+safe(s[2])+'</p><div class="direction-tags">'+(directionTopics[name]||[]).map(t=>'<span class="direction-tag">'+safe(t)+'</span>').join('')+'</div><div class="direction-actions"><button type="button" data-spec="'+safe(name)+'" aria-label="Детальніше про '+safe(name)+'">Детальніше '+iconSvg('arrow',16)+'</button><button type="button" data-spec-search="'+safe(name)+'" aria-label="Університети за напрямом '+safe(name)+'">'+iconSvg('building',16)+' Університети</button></div></article>';
 }
+const comparisonIds=['compareA','compareB','compareC'];
+function comparisonName(u){return comparisonNames[u.abbr]||u.name}
+function comparisonSelected(){return [...new Set(comparisonIds.map(id=>$(id).value).filter(v=>v!=='').map(Number))].map(id=>universities.find(u=>u.id===id)).filter(Boolean)}
+function comparisonRows(items,differences){
+ const facts=items.map(u=>comparisonFacts[u.abbr]||[]);
+ const rank=(v)=>v==null?'Немає даних':'<span class="compare-stat">'+safe(v)+'</span><small>місце</small>';
+ const numeric=(v,digits=0)=>v==null?'Немає даних':'<span class="compare-stat">'+Number(v).toLocaleString('uk-UA',{minimumFractionDigits:digits,maximumFractionDigits:digits})+'</span>';
+ const group=(title,rows)=>({title,rows:rows.filter(r=>!differences||new Set(r.keys||r.cells).size>1)});
+ return [
+  group('Загальна інформація',[
+   {label:'Місто',cells:items.map(u=>safe(u.city))},
+   {label:'Форма власності (2025)',cells:items.map(u=>comparisonFacts[u.abbr]?'Державна':'Немає даних')},
+   {label:'Напрями у нашому каталозі',cells:items.map(u=>u.fields.map(safe).join(', ')+'<small>Не повний перелік програм</small>')}
+  ]),
+  group('Рейтинги · 2026',[
+   {label:'Консолідований рейтинг',cells:facts.map(f=>rank(f[1]))},
+   {label:'Топ-200 Україна',cells:facts.map(f=>rank(f[2]))},
+   {label:'Scopus',cells:facts.map(f=>rank(f[3]))}
+  ]),
+  group('Результати вступу · 2025',[
+   {label:'Середній НМТ на контракті',cells:facts.map(f=>numeric(f[4],2)),keys:facts.map(f=>f[4])},
+   {label:'Зараховано на контракт',cells:facts.map(f=>numeric(f[5])),keys:facts.map(f=>f[5])}
+  ]),
+  group('Офіційна інформація',[
+   {label:'Код ЄДЕБО',cells:facts.map(f=>f[0]==null?'Немає даних':safe(f[0]))},
+   {label:'Дані закладу',cells:items.map((u,i)=>facts[i][0]?'<a target="_blank" rel="noopener noreferrer" href="https://registry.edbo.gov.ua/university/'+facts[i][0]+'">Картка в ЄДЕБО</a>'+(u.abbr==='УжНУ'?'<small><a href="https://registry.edbo.gov.ua/university/207/entrant" target="_blank" rel="noopener noreferrer">Попередній заклад 207</a></small>':''):'Немає даних')},
+   {label:'Програми та вступ',cells:items.map((u,i)=>facts[i][0]&&u.abbr!=='УжНУ'?'<a href="https://registry.edbo.gov.ua/university/'+facts[i][0]+'/study-programs" target="_blank" rel="noopener noreferrer">Освітні програми</a><small><a href="https://registry.edbo.gov.ua/university/'+facts[i][0]+'/entrant" target="_blank" rel="noopener noreferrer">Вступна кампанія</a></small>':'<a href="https://vstup.edbo.gov.ua/" target="_blank" rel="noopener noreferrer">Конкурсні пропозиції ЄДЕБО</a>')}
+  ])
+ ];
+}
+function renderComparison(){
+ const chosen=comparisonSelected(),selected=chosen.map(u=>String(u.id));
+ comparisonIds.forEach(id=>{const el=$(id);[...el.options].forEach(o=>{o.disabled=o.value!==''&&o.value!==el.value&&selected.includes(o.value)})});
+ $('compareStatus').textContent='Обрано '+chosen.length+' із 3 університетів';
+ if(chosen.length<2){$('compareOutput').innerHTML='<div class="compare-empty"><h2>Обери щонайменше два університети</h2><p>Таблиця з’явиться після вибору закладів.</p></div>';return}
+ const rows=comparisonRows(chosen,$('compareDifferences').checked).filter(g=>g.rows.length);
+ const header='<thead><tr><th scope="col">Показник</th>'+chosen.map(u=>'<th scope="col"><span class="compare-uni-short">'+safe(u.abbr==='ПНУ'?'КНУВС':u.abbr==='УжНУ'?'УжУ':u.abbr)+'</span><span class="compare-uni-name">'+safe(comparisonName(u))+'</span>'+(u.abbr==='УжНУ'?'<small>Рейтинги й вступ: дані попередника УжНУ</small>':'')+'</th>').join('')+'</tr></thead>';
+ const body=rows.map(g=>'<tbody><tr class="compare-section"><th scope="rowgroup" colspan="'+(chosen.length+1)+'">'+safe(g.title)+'</th></tr>'+g.rows.map(r=>'<tr><th scope="row">'+safe(r.label)+'</th>'+r.cells.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>').join('');
+ $('compareOutput').innerHTML='<div class="compare-table-wrap" tabindex="0" role="region" aria-label="Таблиця порівняння університетів, прокручується горизонтально"><table class="compare-table" data-count="'+chosen.length+'">'+header+body+'</table></div>'+(chosen.some(u=>u.abbr==='УжНУ')?'<p class="compare-status">Ужгородський університет (код 7643) є правонаступником УжНУ (код 207). Показники вступу 2025 та рейтингу 2026 наведені для УжНУ під назвою, використаною джерелами; вони не є показниками нового закладу.</p>':'');
+}
+function initComparison(){
+ const sorted=universities.slice().sort((a,b)=>comparisonName(a).localeCompare(comparisonName(b),'uk'));
+ comparisonIds.forEach(id=>{const el=$(id);el.add(new Option('Обрати університет',''));sorted.forEach(u=>el.add(new Option(comparisonName(u),String(u.id))));el.addEventListener('change',renderComparison)});
+ $('compareA').value='0';$('compareB').value='1';
+ $('compareDifferences').addEventListener('change',renderComparison);
+ $('compareReset').addEventListener('click',()=>{comparisonIds.forEach(id=>$(id).value='');$('compareDifferences').checked=false;renderComparison();$('compareA').focus()});
+ renderComparison();
+}
+function openComparisonFor(id){
+ const value=String(id),chosen=comparisonSelected();
+ if(!chosen.some(u=>u.id===id)){const slot=comparisonIds.find(key=>$(key).value==='');if(slot)$(slot).value=value;else {$('compareC').value=value;toast('Третій університет замінено')}}
+ closeModal();navigate('compare');renderComparison();
+}
 function renderDirections(){
  const q=$('directionSearch').value,sort=$('directionSort').value,list=directionMatches(specs,q,sort);
  $('directionTotal').textContent=specs.length+' напрямів';
@@ -685,7 +1002,7 @@ function specModal(name){
  +'<p>Приклади напрямів і професій орієнтовні. Конкретні програми та вимоги до НМТ перевіряй у правилах прийому закладу.</p>'
  +'<button type="button" class="btn" data-spec-search="'+safe(name)+'">Усі університети напряму ('+list.length+') '+iconSvg('arrow',16)+'</button>');
 }
-document.addEventListener('click',e=>{let b=e.target.closest('[data-fav]');if(b){const id=Number(b.dataset.fav);const favorites=state.favorites.includes(id)?state.favorites.filter(i=>i!==id):[...state.favorites,id];if(!save({...state,favorites}))return;const inCatalog=!!b.closest('#catalog');render();if(inCatalog){const next=$('catalog').querySelector('[data-fav="'+id+'"]');if(next)next.focus({preventScroll:true});else $('search').focus({preventScroll:true})}toast('Список обраних оновлено');return}b=e.target.closest('[data-university]');if(b){uniModal(Number(b.dataset.university));return}b=e.target.closest('[data-spec]');if(b){specModal(b.dataset.spec);return}b=e.target.closest('[data-modal-fav]');if(b){const id=Number(b.dataset.modalFav);const favorites=state.favorites.includes(id)?state.favorites.filter(i=>i!==id):[...state.favorites,id];if(!save({...state,favorites}))return;render();uniModal(id);return}b=e.target.closest('[data-spec-search]');if(b){$('search').value='';$('city').value='';$('filterSaved').value='';$('filterField').value=b.dataset.specSearch;closeModal();navigate('universities');return}});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-fav]');if(b){const id=Number(b.dataset.fav);const favorites=state.favorites.includes(id)?state.favorites.filter(i=>i!==id):[...state.favorites,id];if(!save({...state,favorites}))return;const inCatalog=!!b.closest('#catalog');render();if(inCatalog){const next=$('catalog').querySelector('[data-fav="'+id+'"]');if(next)next.focus({preventScroll:true});else $('search').focus({preventScroll:true})}toast('Список обраних оновлено');return}b=e.target.closest('[data-university]');if(b){uniModal(Number(b.dataset.university));return}b=e.target.closest('[data-spec]');if(b){specModal(b.dataset.spec);return}b=e.target.closest('[data-modal-fav]');if(b){const id=Number(b.dataset.modalFav);const favorites=state.favorites.includes(id)?state.favorites.filter(i=>i!==id):[...state.favorites,id];if(!save({...state,favorites}))return;render();uniModal(id);return}b=e.target.closest('[data-compare-uni]');if(b){openComparisonFor(Number(b.dataset.compareUni));return}b=e.target.closest('[data-spec-search]');if(b){$('search').value='';$('city').value='';$('filterSaved').value='';$('filterField').value=b.dataset.specSearch;closeModal();navigate('universities');return}});
 $('tasks').addEventListener('change',e=>{if(e.target.matches('[data-task]')){const n=Number(e.target.dataset.task);const done=e.target.checked?[...new Set([...state.done,n])]:state.done.filter(x=>x!==n);save({...state,done});renderTasks();if(typeof renderDashboard==='function')renderDashboard()}});
 $('search').addEventListener('input',renderCards);['city','filterField','filterSaved','catalogSort'].forEach(id=>$(id).addEventListener('change',renderCards));
 $('clearCatalog').addEventListener('click',clearCatalog);
@@ -718,6 +1035,7 @@ $('directionSort').addEventListener('change',renderDirections);
 $('directionClear').addEventListener('click',clearDirections);
 $('specialtiesGrid').addEventListener('click',e=>{if(e.target.closest('[data-clear-directions]'))clearDirections()});
 renderDirections();
+initComparison();
 try{state=cleanImported(state)}catch{state=cleanImported({})}
 $('countAll').textContent=universities.length;renderCatalogCredits();fillInputs();iconify();navigate(isView(location.hash.slice(1))?location.hash.slice(1):'home','replace');
 </script><script src="cabinet.js?v=20261211-1" defer></script></body></html>
