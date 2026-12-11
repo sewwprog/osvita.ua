@@ -274,6 +274,68 @@ small{font-size:14px}
 }
 @media(max-width:340px){#view-cabinet .study-stats{grid-template-columns:minmax(0,1fr)}}
 
+/* University catalog: scoped, compact list layout */
+#view-universities .catalog-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:20px}
+#view-universities .page-title{margin:0 0 6px}
+#view-universities .sub{margin:0;line-height:1.65}
+#view-universities .catalog-total{color:var(--muted);white-space:nowrap;font-weight:700;padding-top:7px}
+#view-universities .catalog-controls{display:grid;gap:14px;padding:16px;background:#fff;border:1px solid var(--border);border-radius:12px}
+#view-universities .catalog-search-row{display:flex}
+#view-universities .search-field{flex:1}
+#view-universities .search-field input,#view-universities select{width:100%;min-width:0;height:44px;border:1px solid #d9e2ed;border-radius:8px;background:#fff;color:var(--text);font-size:14px}
+#view-universities .search-field input{padding:0 12px 0 42px}
+#view-universities .catalog-filter-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#view-universities .catalog-field{display:grid;gap:6px;min-width:0}
+#view-universities .catalog-field label{color:var(--muted);font-weight:700}
+#view-universities select{padding:0 8px}
+#view-universities .catalog-toolbar{display:flex;align-items:center;justify-content:space-between;min-height:50px;gap:12px}
+#view-universities .resultcaption{margin:0;font-weight:500}
+#view-universities .resultcaption strong{color:var(--text)}
+#view-universities .catalog-clear{display:inline-flex;align-items:center;gap:6px;background:none;color:var(--blue);font-weight:700;min-height:42px;padding:4px 0}
+#view-universities .catalog-clear[hidden]{display:none}
+#view-universities .catalog-list{display:grid;gap:9px}
+#view-universities .catalog-item{display:grid;grid-template-columns:112px minmax(0,1fr) auto;align-items:center;gap:16px;padding:14px;background:white;border:1px solid var(--border);border-radius:12px;min-width:0}
+#view-universities .catalog-item:hover{border-color:#b7c8e6}
+#view-universities .catalog-thumb{position:relative;display:grid;place-items:center;width:112px;height:88px;border-radius:8px;overflow:hidden;background:#edf3fb;color:#355b9c;border:1px solid #e2e9f4}
+#view-universities .catalog-thumb span{display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:800;text-align:center;padding:4px}
+#view-universities .catalog-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+#view-universities .catalog-thumb img[hidden]{display:none}
+#view-universities .catalog-body{min-width:0;display:grid;gap:6px}
+#view-universities .catalog-city{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:14px;line-height:1.3}
+#view-universities .catalog-title{font-size:16px;line-height:1.4;margin:0;font-weight:800;overflow-wrap:anywhere}
+#view-universities .catalog-title button{font:inherit;color:inherit;background:none;padding:0;text-align:left}
+#view-universities .catalog-title button:hover{color:var(--blue)}
+#view-universities .catalog-tags{display:flex;flex-wrap:wrap;gap:5px}
+#view-universities .catalog-tag{font-size:14px;font-weight:600;line-height:1.35;background:#f4f6f9;color:#52647a;border-radius:5px;padding:4px 7px}
+#view-universities .catalog-actions{display:flex;align-items:center;gap:9px}
+#view-universities .catalog-actions .fav{width:44px;height:44px;border-radius:8px;flex-shrink:0;background:#fff;border:1px solid var(--border);color:#52647a}
+#view-universities .catalog-actions .fav.isfav{background:#fff0f3;color:#ed547c;border-color:#f5d4df}
+#view-universities .catalog-open{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 12px;background:#edf3ff;border-radius:8px;color:var(--blue);font-weight:800}
+#view-universities .catalog-open:hover{background:#e0eaff}
+#view-universities .catalog-source{margin:22px 0 12px;color:var(--muted);line-height:1.6}
+#view-universities .catalog-credits{color:var(--muted);font-size:14px}
+#view-universities .catalog-credits summary{cursor:pointer}
+#view-universities .catalog-credits p{margin:7px 0;line-height:1.6}
+#view-universities .catalog-credits a{color:var(--blue);text-decoration:underline}
+#view-universities .catalog-empty{padding:32px 16px;border:1px dashed var(--border);border-radius:12px;text-align:center;background:#fff;color:var(--muted)}
+#view-universities .catalog-empty h2{font-size:16px;color:var(--text);margin:0 0 7px}
+#view-universities .catalog-empty p{margin:0 0 12px}
+@media(max-width:1000px){#view-universities .catalog-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){
+ #view-universities .catalog-heading{display:block;margin-bottom:16px}
+ #view-universities .catalog-total{display:none}
+ #view-universities .catalog-controls{padding:12px;gap:12px}
+ #view-universities .catalog-filter-row{gap:10px}
+ #view-universities .catalog-item{grid-template-columns:76px minmax(0,1fr) 44px;align-items:start;gap:10px;padding:12px}
+ #view-universities .catalog-thumb{width:76px;height:76px}
+ #view-universities .catalog-title{font-size:15px}
+ #view-universities .catalog-body{gap:5px}
+ #view-universities .catalog-actions{display:contents}
+ #view-universities .catalog-actions .fav{grid-column:3;grid-row:1}
+ #view-universities .catalog-open{grid-column:2/4;grid-row:2;justify-self:start;padding:8px 12px}
+ #view-universities .catalog-tag{padding:3px 6px}
+}
+@media(max-width:350px){#view-universities .catalog-item{grid-template-columns:58px minmax(0,1fr) 44px;gap:7px;padding:10px}#view-universities .catalog-thumb{width:58px;height:66px}}
 </style></head><body>
 <a class="skip-link" href="#mainContent">Перейти до основного вмісту</a><div class="shell"><aside class="side"><a class="brand" href="#home" data-view="home"><span class="brandicon" data-icon="graduation" data-icon-size="24"></span>Вступ<span>ай.</span></a><div><nav class="navlist" id="desktopNav"><button class="navbtn active" data-view="home"><span class="ico" data-icon="home"></span>Головна</button><button class="navbtn" data-view="universities"><span class="ico" data-icon="building"></span>Університети</button><button class="navbtn" data-view="specialties"><span class="ico" data-icon="layers"></span>Спеціальності</button><button class="navbtn" data-view="cabinet"><span class="ico" data-icon="user"></span>Профіль</button></nav></div></aside>
 <div class="main"><header class="top"><div class="crumb">Вступай / <b id="breadcrumb">Головна</b></div><div class="topright"><span class="date">Навчальний проєкт · 2026</span><button class="avatar" data-view="cabinet" id="avatar" aria-label="Мій кабінет">В</button></div></header>
@@ -282,7 +344,22 @@ small{font-size:14px}
 <div class="metrics"><div class="metric"><span class="metricicon" data-icon="building"></span><div><strong id="countAll">24</strong><span>ЗВО в каталозі</span></div></div><div class="metric"><span class="metricicon" data-icon="heart"></span><div><strong id="countSaved">0</strong><span>Мої обрані</span></div></div><div class="metric"><span class="metricicon" data-icon="checklist"></span><div><strong id="countTasks">0/6</strong><span>Етапи підготовки</span></div></div></div>
 <div class="sec-head"><div><h2>Популярні університети</h2><p>Розпочни пошук із відомих закладів України</p></div><button class="textbtn" data-view="universities">Дивитися всі <span data-icon="arrow" data-icon-size="16"></span></button></div><div class="cards" id="featured"></div>
 </section>
-<section class="view" id="view-universities"><div class="eyebrow">КАТАЛОГ ЗАКЛАДІВ</div><h1 class="page-title">Університети України</h1><p class="sub">Шукай за назвою, містом чи напрямком. Відкривай деталі в окремому вікні, не залишаючи сайт.</p><div class="filters"><div class="search-field"><span data-icon="search" data-icon-size="18"></span><input id="search" aria-label="Пошук" placeholder="Пошук університету..."></div><select id="city" aria-label="Місто"><option value="">Усі міста</option></select><select id="filterField" aria-label="Напрям"><option value="">Усі напрямки</option></select><select id="filterSaved" aria-label="Тип відображення"><option value="">Усі заклади</option><option value="saved">Лише обрані</option></select></div><div class="resultcaption">Знайдено: <span id="results">0</span></div><div class="cards" id="catalog"></div><div class="info"><strong>Про прохідні бали:</strong> Вони залежать від спеціальності, року та конкурсної пропозиції. Актуальні дані перевіряй у ЄДЕБО. <a href="https://vstup.edbo.gov.ua/" target="_blank" rel="noopener noreferrer" class="source-link">Перейти до ЄДЕБО <span data-icon="external" data-icon-size="16"></span></a></div></section>
+<section class="view" id="view-universities">
+ <header class="catalog-heading"><div><h1 class="page-title">Університети України</h1><p class="sub">Знайди свій університет за містом або напрямом навчання.</p></div><span class="catalog-total" id="catalogTotal"></span></header>
+ <div class="catalog-controls">
+  <div class="catalog-search-row"><div class="search-field"><span data-icon="search" data-icon-size="20"></span><input id="search" type="search" aria-label="Пошук університету" placeholder="Назва, місто або напрям..." autocomplete="off"></div></div>
+  <div class="catalog-filter-row">
+   <div class="catalog-field"><label for="city">Місто</label><select id="city"><option value="">Усі міста</option></select></div>
+   <div class="catalog-field"><label for="filterField">Напрям</label><select id="filterField"><option value="">Усі напрями</option></select></div>
+   <div class="catalog-field"><label for="filterSaved">Показати</label><select id="filterSaved"><option value="">Усі заклади</option><option value="saved">Лише обрані</option></select></div>
+   <div class="catalog-field"><label for="catalogSort">Сортування</label><select id="catalogSort"><option value="default">За замовчуванням</option><option value="name">За назвою</option><option value="city">За містом</option></select></div>
+  </div>
+ </div>
+ <div class="catalog-toolbar"><div class="resultcaption" aria-live="polite">Знайдено: <strong id="results">0</strong></div><button type="button" class="catalog-clear" id="clearCatalog" hidden><span data-icon="x" data-icon-size="16"></span>Скинути фільтри</button></div>
+ <div class="catalog-list" id="catalog"></div>
+ <p class="catalog-source">Актуальні конкурсні бали, місця та вартість навчання перевіряй у <a href="https://vstup.edbo.gov.ua/" target="_blank" rel="noopener noreferrer" class="source-link">ЄДЕБО <span data-icon="external" data-icon-size="16"></span></a>.</p>
+ <details class="catalog-credits"><summary>Джерела фотографій</summary><div id="catalogCredits"></div></details>
+</section>
 <section class="view" id="view-specialties"><div class="eyebrow">ОБЕРИ СВОЄ</div><h1 class="page-title">Напрями навчання</h1><p class="sub">Що вивчати, ким працювати і які університети розглядати — усе в окремих картках.</p><div class="specialties" id="specialtiesGrid"></div></section>
 <section class="view" id="view-cabinet">
 <h1 class="page-title profile-page-title">Мій профіль</h1>
@@ -339,6 +416,39 @@ const raw=[
 ['Івано-Франківський національний медичний університет','Івано-Франківськ','ІФНМУ','Медицина']
 ];
 const universities=raw.map((r,id)=>({id,name:r[0],city:r[1],abbr:r[2],fields:r[3].split(',')}));
+const catalogPhotos={
+ "0": {
+  "src": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Kyiv_Politechnic_university_Ukraine.jpg/250px-Kyiv_Politechnic_university_Ukraine.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Kyiv_Politechnic_university_Ukraine.jpg",
+  "author": "Lidija Strelchenko",
+  "version": "4.0"
+ },
+ "1": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Red_bld_of_Shevchenko_University%2C_Kyiv.jpg/330px-Red_bld_of_Shevchenko_University%2C_Kyiv.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Red_bld_of_Shevchenko_University%2C_Kyiv.jpg",
+  "author": "Reactor691",
+  "version": "3.0"
+ },
+ "2": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Kyiv_Mohyla_academy_-_old_building.jpg/330px-Kyiv_Mohyla_academy_-_old_building.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Kyiv_Mohyla_academy_-_old_building.jpg",
+  "author": "Xsandriel",
+  "version": "4.0"
+ },
+ "3": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Main_building_of_Lviv_Polytechnic%2C_May_2025.jpg/330px-Main_building_of_Lviv_Polytechnic%2C_May_2025.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:Main_building_of_Lviv_Polytechnic%2C_May_2025.jpg",
+  "author": "Aced",
+  "version": "4.0"
+ },
+ "4": {
+  "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/University_of_Lviv_main_building%2C_May_2023.jpg/330px-University_of_Lviv_main_building%2C_May_2023.jpg",
+  "source": "https://commons.wikimedia.org/wiki/File:University_of_Lviv_main_building%2C_May_2023.jpg",
+  "author": "Aced",
+  "version": "4.0"
+ }
+};
+const failedCatalogPhotos=new Set();
 const specs=[['IT','💻','Програмування, кібербезпека, аналіз даних та інформаційні системи.','Розробник, аналітик, фахівець із кібербезпеки'],['Інженерія','⚙️','Машини, електроніка, автоматизація, енергетика й технології.','Інженер, конструктор, фахівець з автоматизації'],['Медицина','🩺','Медичні науки, діагностика та допомога пацієнтам.','Лікар, дослідник, медичний фахівець'],['Право','⚖️','Законодавство, права людини, правові процеси.','Юрист, правовий аналітик'],['Економіка','📈','Фінанси, управління, підприємництво та аналітика.','Економіст, фінансовий аналітик, менеджер'],['Гуманітарні','📚','Мови, історія, культура та суспільні науки.','Перекладач, дослідник, комунікаційник'],['Архітектура','🏛️','Проєктування просторів, будівель та міського середовища.','Архітектор, проєктувальник'],['Педагогіка','🎒','Методика навчання, педагогіка і психологія освіти.','Учитель, освітній консультант']];
 
 const uniDescriptions=["Великий технічний університет Києва. Тут доцільно досліджувати інженерні, комп’ютерні, природничі й міждисциплінарні освітні програми.","Класичний університет із широким вибором факультетів. Можна порівняти гуманітарні, природничі, юридичні, економічні та цифрові напрями.","Університет із міждисциплінарним підходом. Варто придивитися до суспільних наук, економіки, гуманітарних та комп’ютерних програм.","Великий технічний університет Львова з напрямами інженерії, IT, архітектури, дизайну та управління.","Класичний університет Львова, де можна дослідити природничі науки, право, економіку, мови й комп’ютерні напрями.","Профільний технічний університет Харкова, який асоціюється з комп’ютерними науками, електронікою, автоматизацією та інформаційними технологіями.","Технічний університет із широким переліком інженерних, технологічних, комп’ютерних і управлінських програм.","Багатопрофільний університет Харкова з природничими, гуманітарними, медичними та цифровими напрямами.","Класичний університет Одеси з програмами у природничих, гуманітарних, соціальних і комп’ютерних науках.","Технічний університет Одеси, у якому варто досліджувати інженерію, інформаційні технології, автоматизацію та економіку.","Багатопрофільний університет Дніпра з природничими, суспільними, гуманітарними та комп’ютерними напрямами.","Технічний університет Дніпра з інженерними, інформаційними, природничими та управлінськими програмами.","Класичний університет Чернівців, де представлені гуманітарні, суспільні, природничі та технічні напрями.","Багатопрофільний університет Івано-Франківська з педагогічними, суспільними, гуманітарними та природничими напрямами.","Університет Рівного з інженерними, природничими, екологічними, економічними та IT-напрямами.","Гуманітарний університет Рівного з освітніми, мистецькими, педагогічними та суспільними напрямами.","Класичний університет Луцька з гуманітарними, природничими, правничими й педагогічними напрямами.","Технічний університет Тернополя з інженерними, інформаційними, технологічними й економічними програмами.","Технічний університет Вінниці, орієнтований на інженерію, автоматизацію, електроніку й комп’ютерні науки.","Багатопрофільний університет із комп’ютерними, інженерними, медичними, суспільними й економічними напрямами.","Багатопрофільний університет Запоріжжя, де можна дослідити право, економіку, гуманітарні та цифрові напрями.","Класичний університет Ужгорода з медичними, правничими, гуманітарними, природничими та комп’ютерними напрямами.","Профільний медичний університет у Києві. Майбутнім вступникам варто порівняти медичні спеціальності та умови конкурсного відбору.","Профільний медичний університет Івано-Франківська з програмами підготовки фахівців у сфері охорони здоров’я."];
@@ -439,7 +549,32 @@ window.addEventListener('popstate',syncRoute);
 window.addEventListener('hashchange',syncRoute);
 document.querySelector('.skip-link').addEventListener('click',e=>{e.preventDefault();$('mainContent').focus();$('mainContent').scrollIntoView({block:'start'})});
 function card(u){const f=state.favorites.includes(u.id);return '<article class="uni"><div class="unitop"><div class="logobox">'+safe(u.abbr)+'</div><button type="button" class="fav '+(f?'isfav':'')+'" aria-label="'+(f?'Видалити з обраних':'Додати в обрані')+'" aria-pressed="'+f+'" data-fav="'+u.id+'">'+iconSvg('heart',19)+'</button></div><small>'+iconSvg('pin',13)+' '+safe(u.city)+' · Україна</small><h3>'+safe(u.name)+'</h3><div class="tags">'+u.fields.slice(0,3).map(f=>'<span class="tag">'+safe(f)+'</span>').join('')+'</div><div class="unifoot"><span>Програми та вступ</span><button data-university="'+u.id+'">Детальніше '+iconSvg('arrow',16)+'</button></div></article>'}
-function renderCards(){let q=$('search').value.trim().toLocaleLowerCase('uk'),city=$('city').value,field=$('filterField').value,saved=$('filterSaved').value;const list=universities.filter(u=>(!q||[u.name,u.city,u.abbr,...u.fields].join(' ').toLocaleLowerCase('uk').includes(q))&&(!city||city===u.city)&&(!field||u.fields.includes(field))&&(saved!=='saved'||state.favorites.includes(u.id)));$('results').textContent=list.length;$('catalog').innerHTML=list.map(card).join('')||'<div class="empty">За цими фільтрами університетів не знайдено.</div>';$('featured').innerHTML=universities.slice(0,3).map(card).join('')}
+function catalogCard(u){
+ const f=state.favorites.includes(u.id),p=catalogPhotos[u.id];
+ const thumbnail='<div class="catalog-thumb" aria-hidden="true"><span>'+iconSvg('building',24)+safe(u.abbr)+'</span>'+(p&&!failedCatalogPhotos.has(u.id)?'<img src="'+safe(p.src)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-catalog-photo="'+u.id+'">':'')+'</div>';
+ return '<article class="catalog-item">'+thumbnail+'<div class="catalog-body"><div class="catalog-city">'+iconSvg('pin',15)+safe(u.city)+'</div><h2 class="catalog-title"><button type="button" data-university="'+u.id+'">'+safe(u.name)+'</button></h2><div class="catalog-tags">'+u.fields.map(field=>'<span class="catalog-tag">'+safe(field)+'</span>').join('')+'</div></div><div class="catalog-actions"><button type="button" class="fav '+(f?'isfav':'')+'" aria-label="'+(f?'Видалити з обраних: ':'Додати в обрані: ')+safe(u.name)+'" aria-pressed="'+f+'" data-fav="'+u.id+'">'+iconSvg('heart',20)+'</button><button type="button" class="catalog-open" data-university="'+u.id+'">Детальніше '+iconSvg('arrow',17)+'</button></div></article>';
+}
+function normalizeCatalogQuery(value){return String(value).normalize('NFC').toLocaleLowerCase('uk').replace(/[’ʼ']/g,'').replace(/[.,«»"()]/g,' ').replace(/\s+/g,' ').trim()}
+function catalogResults(items,query,city,field,saved,sort,favorites){
+ const words=normalizeCatalogQuery(query).split(' ').filter(Boolean);
+ const list=items.filter(u=>words.every(word=>normalizeCatalogQuery([u.name,u.city,u.abbr,...u.fields].join(' ')).includes(word))&&(!city||city===u.city)&&(!field||u.fields.includes(field))&&(saved!=='saved'||favorites.includes(u.id)));
+ if(sort==='name')list.sort((a,b)=>a.name.localeCompare(b.name,'uk'));
+ if(sort==='city')list.sort((a,b)=>a.city.localeCompare(b.city,'uk')||a.name.localeCompare(b.name,'uk'));
+ return list;
+}
+function renderCards(){
+ const q=$('search').value,city=$('city').value,field=$('filterField').value,saved=$('filterSaved').value,sort=$('catalogSort').value;
+ const list=catalogResults(universities,q,city,field,saved,sort,state.favorites);
+ $('results').textContent=list.length;
+ $('clearCatalog').hidden=!(q.trim()||city||field||saved||sort!=='default');
+ $('catalog').innerHTML=list.map(catalogCard).join('')||'<div class="catalog-empty"><h2>Університетів не знайдено</h2><p>Спробуй іншу назву або скинь фільтри.</p><button type="button" class="btn secondary" data-clear-catalog>Скинути фільтри</button></div>';
+ $('featured').innerHTML=universities.slice(0,3).map(card).join('');
+}
+function clearCatalog(){['search','city','filterField','filterSaved'].forEach(id=>$(id).value='');$('catalogSort').value='default';renderCards();$('search').focus()}
+function renderCatalogCredits(){
+ $('catalogTotal').textContent=universities.length+' заклади в каталозі';
+ $('catalogCredits').innerHTML=universities.filter(u=>catalogPhotos[u.id]).map(u=>{const p=catalogPhotos[u.id];return '<p>'+safe(u.abbr)+': <a href="'+safe(p.source)+'" target="_blank" rel="noopener noreferrer">'+safe(p.author)+' / Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/'+safe(p.version)+'/" target="_blank" rel="noopener noreferrer">CC BY-SA '+safe(p.version)+'</a> · фото кадровано для мініатюри.</p>'}).join('');
+}
 function renderSaved(){let list=universities.filter(u=>state.favorites.includes(u.id));$('savedCol').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Ще немає обраних закладів. Додай їх у каталозі.</div>'}
 function renderTasks(){$('tasks').innerHTML=taskNames.map((t,i)=>'<label class="task"><input type="checkbox" data-task="'+i+'" '+(state.done.includes(i)?'checked':'')+'><span>'+safe(t)+'</span></label>').join('');$('countTasks').textContent=state.done.length+'/6';$('progressLabel').textContent='Виконано '+state.done.length+' із 6 кроків';$('progressBar').style.width=(state.done.length/6*100)+'%'}
 function render(){renderCards();renderSaved();renderTasks();if(typeof renderDashboard==='function')renderDashboard();iconify();$('heroName').textContent=state.name||'майбутній студенте';if(typeof renderProfileHeader==='function')renderProfileHeader();else $('avatar').textContent=(state.name||'В').slice(0,1).toUpperCase();$('countSaved').textContent=state.favorites.length}
@@ -449,9 +584,12 @@ function closeModal(){if(!$('modalBack').classList.contains('open'))return;$('mo
 $('modalClose').addEventListener('click',closeModal);$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});document.addEventListener('keydown',e=>{if(!$('modalBack').classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();closeModal();return}if(e.key!=='Tab')return;const items=[...$('modalBack').querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex="0"]')].filter(el=>el.getClientRects().length);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&(document.activeElement===first||!items.includes(document.activeElement))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||!items.includes(document.activeElement))){e.preventDefault();first.focus()}});
 function uniModal(id){const u=universities.find(x=>x.id===id);if(!u)return;modal(u.name,'УНІВЕРСИТЕТ · '+u.city,expandedUniversity(u))}
 function specModal(name){const s=specs.find(x=>x[0]===name);if(!s)return;const list=universities.filter(u=>u.fields.includes(name));modal(s[0],'НАПРЯМ НАВЧАННЯ','<p>'+safe(s[2])+'</p><div class="minirow"><b>Можливі професії</b><span>'+safe(s[3])+'</span></div><h3>Де досліджувати цей напрям?</h3>'+list.slice(0,8).map(u=>'<div class="minirow"><span>'+safe(u.name)+'</span><button class="textbtn" data-university="'+u.id+'">Відкрити <span data-icon="arrow" data-icon-size="16"></span></button></div>').join('')+'<p>Конкретні спеціальності та навчальні програми перевіряй в актуальних правилах прийому закладів.</p><button class="btn" data-spec-search="'+safe(name)+'">Показати заклади у каталозі <span data-icon="arrow" data-icon-size="16"></span></button>')}
-document.addEventListener('click',e=>{let b=e.target.closest('[data-fav]');if(b){const id=Number(b.dataset.fav);const favorites=state.favorites.includes(id)?state.favorites.filter(i=>i!==id):[...state.favorites,id];if(!save({...state,favorites}))return;render();toast('Список обраних оновлено');return}b=e.target.closest('[data-university]');if(b){uniModal(Number(b.dataset.university));return}b=e.target.closest('[data-spec]');if(b){specModal(b.dataset.spec);return}b=e.target.closest('[data-modal-fav]');if(b){const id=Number(b.dataset.modalFav);const favorites=state.favorites.includes(id)?state.favorites.filter(i=>i!==id):[...state.favorites,id];if(!save({...state,favorites}))return;render();uniModal(id);return}b=e.target.closest('[data-spec-search]');if(b){$('search').value='';$('city').value='';$('filterSaved').value='';$('filterField').value=b.dataset.specSearch;closeModal();navigate('universities');return}});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-fav]');if(b){const id=Number(b.dataset.fav);const favorites=state.favorites.includes(id)?state.favorites.filter(i=>i!==id):[...state.favorites,id];if(!save({...state,favorites}))return;const inCatalog=!!b.closest('#catalog');render();if(inCatalog){const next=$('catalog').querySelector('[data-fav="'+id+'"]');if(next)next.focus({preventScroll:true});else $('search').focus({preventScroll:true})}toast('Список обраних оновлено');return}b=e.target.closest('[data-university]');if(b){uniModal(Number(b.dataset.university));return}b=e.target.closest('[data-spec]');if(b){specModal(b.dataset.spec);return}b=e.target.closest('[data-modal-fav]');if(b){const id=Number(b.dataset.modalFav);const favorites=state.favorites.includes(id)?state.favorites.filter(i=>i!==id):[...state.favorites,id];if(!save({...state,favorites}))return;render();uniModal(id);return}b=e.target.closest('[data-spec-search]');if(b){$('search').value='';$('city').value='';$('filterSaved').value='';$('filterField').value=b.dataset.specSearch;closeModal();navigate('universities');return}});
 $('tasks').addEventListener('change',e=>{if(e.target.matches('[data-task]')){const n=Number(e.target.dataset.task);const done=e.target.checked?[...new Set([...state.done,n])]:state.done.filter(x=>x!==n);save({...state,done});renderTasks();if(typeof renderDashboard==='function')renderDashboard()}});
-$('search').addEventListener('input',renderCards);['city','filterField','filterSaved'].forEach(id=>$(id).addEventListener('change',renderCards));
+$('search').addEventListener('input',renderCards);['city','filterField','filterSaved','catalogSort'].forEach(id=>$(id).addEventListener('change',renderCards));
+$('clearCatalog').addEventListener('click',clearCatalog);
+$('catalog').addEventListener('click',e=>{if(e.target.closest('[data-clear-catalog]'))clearCatalog()});
+$('catalog').addEventListener('error',e=>{if(e.target.matches('img[data-catalog-photo]')){failedCatalogPhotos.add(Number(e.target.dataset.catalogPhoto));e.target.hidden=true}},true);
 $('profileForm').addEventListener('submit',e=>{e.preventDefault();const next={...state,name:$('myName').value.trim().slice(0,40),grade:$('myGrade').value,goal:$('myGoal').value};if(save(next)){render();if(typeof showProfileTab==='function')showProfileTab('overview');toast('Профіль збережено')}});
 $('exportProfile').addEventListener('click',exportBackup);
 $('importProfile').addEventListener('click',()=>$('importFile').click());
@@ -476,5 +614,5 @@ function fillInputs(){$('myName').value=state.name||'';$('myGrade').value=state.
 specs.forEach(s=>{$('filterField').add(new Option(s[0],s[0]));$('myGoal').add(new Option(s[0],s[0]))});
 $('specialtiesGrid').innerHTML=specs.map(s=>'<button class="spec" data-spec="'+safe(s[0])+'"><span class="specicon">'+iconSvg(specIcons[s[0]],30)+'</span><h3>'+safe(s[0])+'</h3><p>'+safe(s[2])+'</p><b>Детальніше <span data-icon="arrow" data-icon-size="16"></span></b></button>').join('');
 try{state=cleanImported(state)}catch{state=cleanImported({})}
-$('countAll').textContent=universities.length;fillInputs();iconify();navigate(isView(location.hash.slice(1))?location.hash.slice(1):'home','replace');
+$('countAll').textContent=universities.length;renderCatalogCredits();fillInputs();iconify();navigate(isView(location.hash.slice(1))?location.hash.slice(1):'home','replace');
 </script><script src="cabinet.js?v=20261211-1" defer></script></body></html>
