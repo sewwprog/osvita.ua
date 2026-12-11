@@ -2,7 +2,11 @@
 const studySubjects=['Українська мова','Математика','Історія України','Англійська мова','Фізика','Інший предмет'];
 function studyDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function studyShift(n){const t=new Date();return studyDate(new Date(t.getFullYear(),t.getMonth(),t.getDate()+n))}
-function normalizeStudyEntries(x){return Array.isArray(x)?x.slice(-600).filter(e=>e&&typeof e==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(e.day)&&!Number.isNaN(new Date(e.day+'T12:00:00').getTime())&&studySubjects.includes(e.subject)&&Number.isInteger(e.minutes)&&e.minutes>0&&e.minutes<=240).map((e,i)=>({id:String(e.id||i).slice(0,60),day:e.day,subject:e.subject,minutes:e.minutes})):[]}
+function normalizeStudyEntries(x){
+ if(!Array.isArray(x))return [];
+ const ids=new Set(),today=studyDate(new Date());
+ return x.slice(-600).filter(e=>{if(!e||typeof e!=='object'||typeof e.day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(e.day)||e.day>today||!studySubjects.includes(e.subject)||!Number.isInteger(e.minutes)||e.minutes<1||e.minutes>240)return false;const date=new Date(e.day+'T12:00:00');return !Number.isNaN(date.getTime())&&studyDate(date)===e.day}).map((e,i)=>{let id=typeof e.id==='string'&&e.id?e.id.slice(0,60):'entry-'+i;let suffix=0;while(ids.has(id))id='entry-'+i+'-'+(++suffix);ids.add(id);return {id,day:e.day,subject:e.subject,minutes:e.minutes}});
+}
 state.sessions=normalizeStudyEntries(state.sessions);
 state.weeklyGoal=Number.isInteger(state.weeklyGoal)&&state.weeklyGoal>=1&&state.weeklyGoal<=28?state.weeklyGoal:5;
 function renderDashboard(){
@@ -26,24 +30,23 @@ function renderDashboard(){
  const plot=Array.from({length:7},(_,i)=>{const day=studyShift(i-6);return {day,value:entries.filter(e=>e.day===day).reduce((a,e)=>a+e.minutes,0)}});
  const max=Math.max(30,...plot.map(e=>e.value)),names=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'];
  $('studyChart').innerHTML=plot.map(e=>{const day=new Date(e.day+'T12:00:00');return '<div class="study-chart-col" title="'+safe(e.day+': '+e.value+' хв')+'"><span>'+e.value+'</span><div class="study-chart-track"><div class="study-chart-fill" style="height:'+(e.value?Math.max(2,e.value/max*100):0)+'%"></div></div><b>'+names[day.getDay()]+'</b></div>'}).join('');
- $('studyRecent').innerHTML=entries.length?entries.slice().sort((a,b)=>b.day.localeCompare(a.day)).slice(0,5).map(e=>'<div class="study-recent-row"><span><b>'+safe(e.subject)+'</b><small>'+safe(e.day)+' · '+e.minutes+' хв</small></span><button type="button" class="study-delete" data-remove-study="'+safe(e.id)+'" aria-label="Видалити заняття">'+iconSvg('trash',18)+'</button></div>').join(''):'<p>Тут з’являться твої заняття після першого запису.</p>';
+ $('studyRecent').innerHTML=entries.length?entries.slice().reverse().sort((a,b)=>b.day.localeCompare(a.day)).slice(0,5).map(e=>'<div class="study-recent-row"><span><b>'+safe(e.subject)+'</b><small>'+safe(e.day)+' · '+e.minutes+' хв</small></span><button type="button" class="study-delete" data-remove-study="'+safe(e.id)+'" aria-label="Видалити заняття">'+iconSvg('trash',18)+'</button></div>').join(''):'<p>Тут з’являться твої заняття після першого запису.</p>';
 }
 $('addStudySession').addEventListener('click',()=>{
  const subject=$('studySubject').value,minutes=Number($('studyDuration').value);
  if(!studySubjects.includes(subject)||!Number.isInteger(minutes)||minutes<1||minutes>240)return;
- state.sessions.push({id:String(Date.now())+'-'+Math.random().toString(36).slice(2,8),day:studyDate(new Date()),subject,minutes});
- state.sessions=state.sessions.slice(-600);
- if(save()){renderDashboard();toast('Заняття додано')}
+ const sessions=[...state.sessions,{id:String(Date.now())+'-'+Math.random().toString(36).slice(2,8),day:studyDate(new Date()),subject,minutes}].slice(-600);
+ if(save({...state,sessions})){renderDashboard();toast('Заняття додано')}
 });
 $('studyWeeklyGoal').addEventListener('change',()=>{
  const n=Number($('studyWeeklyGoal').value);
  if(!Number.isInteger(n)||n<1||n>28){$('studyWeeklyGoal').value=state.weeklyGoal;toast('Ціль: від 1 до 28 занять');return}
- state.weeklyGoal=n;if(save())renderDashboard();
+ if(save({...state,weeklyGoal:n}))renderDashboard();else $('studyWeeklyGoal').value=state.weeklyGoal;
 });
 $('studyRecent').addEventListener('click',e=>{
  const b=e.target.closest('[data-remove-study]');if(!b)return;
- state.sessions=state.sessions.filter(x=>x.id!==b.dataset.removeStudy);
- if(save()){renderDashboard();toast('Заняття видалено')}
+ const sessions=state.sessions.filter(x=>x.id!==b.dataset.removeStudy);
+ if(save({...state,sessions})){renderDashboard();toast('Заняття видалено')}
 });
 renderDashboard();
 function renderProfileHeader(){

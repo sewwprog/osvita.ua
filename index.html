@@ -275,7 +275,7 @@ small{font-size:14px}
 @media(max-width:340px){#view-cabinet .study-stats{grid-template-columns:minmax(0,1fr)}}
 
 </style></head><body>
-<a class="skip-link" href="#mainContent">Перейти до основного вмісту</a><div class="shell"><aside class="side"><a class="brand" href="#home"><span class="brandicon" data-icon="graduation" data-icon-size="24"></span>Вступ<span>ай.</span></a><div><nav class="navlist" id="desktopNav"><button class="navbtn active" data-view="home"><span class="ico" data-icon="home"></span>Головна</button><button class="navbtn" data-view="universities"><span class="ico" data-icon="building"></span>Університети</button><button class="navbtn" data-view="specialties"><span class="ico" data-icon="layers"></span>Спеціальності</button><button class="navbtn" data-view="cabinet"><span class="ico" data-icon="user"></span>Профіль</button></nav></div></aside>
+<a class="skip-link" href="#mainContent">Перейти до основного вмісту</a><div class="shell"><aside class="side"><a class="brand" href="#home" data-view="home"><span class="brandicon" data-icon="graduation" data-icon-size="24"></span>Вступ<span>ай.</span></a><div><nav class="navlist" id="desktopNav"><button class="navbtn active" data-view="home"><span class="ico" data-icon="home"></span>Головна</button><button class="navbtn" data-view="universities"><span class="ico" data-icon="building"></span>Університети</button><button class="navbtn" data-view="specialties"><span class="ico" data-icon="layers"></span>Спеціальності</button><button class="navbtn" data-view="cabinet"><span class="ico" data-icon="user"></span>Профіль</button></nav></div></aside>
 <div class="main"><header class="top"><div class="crumb">Вступай / <b id="breadcrumb">Головна</b></div><div class="topright"><span class="date">Навчальний проєкт · 2026</span><button class="avatar" data-view="cabinet" id="avatar" aria-label="Мій кабінет">В</button></div></header>
 <main class="content" id="mainContent" tabindex="-1">
 <section class="view active" id="view-home"><div class="welcome"><div><h1>Привіт, <span id="heroName">майбутній студенте</span>!</h1><p>Університети, спеціальності та власний план вступу — усе в одному зручному просторі.</p><button class="btn" data-view="universities">Знайти університет <span data-icon="arrow" data-icon-size="16"></span></button></div></div>
@@ -410,17 +410,18 @@ function iconify(){document.querySelectorAll('[data-icon]').forEach(el=>{el.inne
 const taskNames=['Дослідити спеціальності','Знайти та зберегти університети','Скласти план підготовки до НМТ','Перевірити вимоги до обраної спеціальності','Перевірити умови та строки вступу','Підготувати документи для вступу'];
 const $=id=>document.getElementById(id),key='vstupay_portal_v2';
 function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[c]))}
-function load(){try{const o=JSON.parse(localStorage.getItem(key)||'{}');return o&&typeof o==='object'?o:{}}catch{return {}}}
-let state=load();state.favorites=Array.isArray(state.favorites)?state.favorites.filter(Number.isInteger):[];state.done=Array.isArray(state.done)?state.done.filter(Number.isInteger):[];delete state.scores;
-function save(){try{localStorage.setItem(key,JSON.stringify(state));return true}catch{toast('Браузер не дозволяє локальне збереження');return false}}
+function load(){try{const o=JSON.parse(localStorage.getItem(key)||'{}');return o&&typeof o==='object'&&!Array.isArray(o)?o:{}}catch{return {}}}
+let state=load();
+function save(next=state){try{localStorage.setItem(key,JSON.stringify(next));state=next;return true}catch{toast('Браузер не дозволяє локальне збереження');return false}}
 function cleanImported(obj){
 if(!obj||typeof obj!=='object'||Array.isArray(obj))throw Error('Неправильний формат');
-const source=obj.data&&typeof obj.data==='object'?obj.data:obj;
+const source=obj.format==='vstupay-backup'?obj.data:obj;
+if(!source||typeof source!=='object'||Array.isArray(source))throw Error('Неправильні дані профілю');
 const ids=universities.map(u=>u.id);
 const cleanList=(v,max)=>Array.isArray(v)?[...new Set(v.filter(n=>Number.isInteger(n)&&n>=0&&n<max))]:[];
 const grade=typeof source.grade==='string'&&Array.from($('myGrade').options).some(o=>o.value===source.grade)?source.grade:'';
 const goal=typeof source.goal==='string'&&Array.from($('myGoal').options).some(o=>o.value===source.goal)?source.goal:'';
-return {favorites:cleanList(source.favorites,ids.length),done:cleanList(source.done,taskNames.length),name:typeof source.name==='string'?source.name.slice(0,40):'',grade,goal,sessions:Array.isArray(source.sessions)?source.sessions.slice(-600):[],weeklyGoal:Number.isInteger(source.weeklyGoal)&&source.weeklyGoal>=1&&source.weeklyGoal<=28?source.weeklyGoal:5};
+return {favorites:cleanList(source.favorites,ids.length),done:cleanList(source.done,taskNames.length),name:typeof source.name==='string'?source.name.trim().slice(0,40):'',grade,goal,sessions:Array.isArray(source.sessions)?source.sessions.slice(-600):[],weeklyGoal:Number.isInteger(source.weeklyGoal)&&source.weeklyGoal>=1&&source.weeklyGoal<=28?source.weeklyGoal:5};
 }
 function exportBackup(){
 const contents=JSON.stringify({format:'vstupay-backup',version:1,exportedAt:new Date().toISOString(),data:state},null,2);
@@ -430,42 +431,50 @@ toast('Резервну копію завантажено');
 }
 let toastTimer;function toast(message){$('toast').textContent=message;$('toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('visible'),2600)}
 const viewNames={home:'Головна',universities:'Університети',specialties:'Спеціальності',cabinet:'Мій профіль'};
-function navigate(name){if(!viewNames[name])name='home';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===name;b.classList.toggle('active',active);if(b.closest('nav')){if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});$('breadcrumb').textContent=viewNames[name];if(location.hash!=='#'+name)history.replaceState(null,'','#'+name);window.scrollTo({top:0,behavior:'instant'});render()}
+function isView(name){return Object.prototype.hasOwnProperty.call(viewNames,name)}
+function navigate(name,mode='push'){if(!isView(name))name='home';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===name;b.classList.toggle('active',active);if(b.closest('nav')){if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')}});$('breadcrumb').textContent=viewNames[name];if(location.hash!=='#'+name){if(mode==='replace')history.replaceState(null,'','#'+name);else history.pushState(null,'','#'+name)}window.scrollTo({top:0,behavior:'instant'});render()}
 document.addEventListener('click',e=>{const btn=e.target.closest('[data-view]');if(btn){e.preventDefault();navigate(btn.dataset.view)}});
-window.addEventListener('hashchange',()=>navigate(location.hash.slice(1)));
+function syncRoute(){if(location.hash==='#mainContent')return;navigate(location.hash.slice(1),'replace')}
+window.addEventListener('popstate',syncRoute);
+window.addEventListener('hashchange',syncRoute);
+document.querySelector('.skip-link').addEventListener('click',e=>{e.preventDefault();$('mainContent').focus();$('mainContent').scrollIntoView({block:'start'})});
 function card(u){const f=state.favorites.includes(u.id);return '<article class="uni"><div class="unitop"><div class="logobox">'+safe(u.abbr)+'</div><button type="button" class="fav '+(f?'isfav':'')+'" aria-label="'+(f?'Видалити з обраних':'Додати в обрані')+'" aria-pressed="'+f+'" data-fav="'+u.id+'">'+iconSvg('heart',19)+'</button></div><small>'+iconSvg('pin',13)+' '+safe(u.city)+' · Україна</small><h3>'+safe(u.name)+'</h3><div class="tags">'+u.fields.slice(0,3).map(f=>'<span class="tag">'+safe(f)+'</span>').join('')+'</div><div class="unifoot"><span>Програми та вступ</span><button data-university="'+u.id+'">Детальніше '+iconSvg('arrow',16)+'</button></div></article>'}
 function renderCards(){let q=$('search').value.trim().toLocaleLowerCase('uk'),city=$('city').value,field=$('filterField').value,saved=$('filterSaved').value;const list=universities.filter(u=>(!q||[u.name,u.city,u.abbr,...u.fields].join(' ').toLocaleLowerCase('uk').includes(q))&&(!city||city===u.city)&&(!field||u.fields.includes(field))&&(saved!=='saved'||state.favorites.includes(u.id)));$('results').textContent=list.length;$('catalog').innerHTML=list.map(card).join('')||'<div class="empty">За цими фільтрами університетів не знайдено.</div>';$('featured').innerHTML=universities.slice(0,3).map(card).join('')}
 function renderSaved(){let list=universities.filter(u=>state.favorites.includes(u.id));$('savedCol').innerHTML=list.length?list.map(card).join(''):'<div class="empty">Ще немає обраних закладів. Додай їх у каталозі.</div>'}
 function renderTasks(){$('tasks').innerHTML=taskNames.map((t,i)=>'<label class="task"><input type="checkbox" data-task="'+i+'" '+(state.done.includes(i)?'checked':'')+'><span>'+safe(t)+'</span></label>').join('');$('countTasks').textContent=state.done.length+'/6';$('progressLabel').textContent='Виконано '+state.done.length+' із 6 кроків';$('progressBar').style.width=(state.done.length/6*100)+'%'}
 function render(){renderCards();renderSaved();renderTasks();if(typeof renderDashboard==='function')renderDashboard();iconify();$('heroName').textContent=state.name||'майбутній студенте';if(typeof renderProfileHeader==='function')renderProfileHeader();else $('avatar').textContent=(state.name||'В').slice(0,1).toUpperCase();$('countSaved').textContent=state.favorites.length}
-function modal(title,eyebrow,body){$('modalTitle').textContent=title;$('modalEyebrow').textContent=eyebrow;$('modalBody').innerHTML=body;$('modalBack').classList.add('open');document.body.style.overflow='hidden';iconify();$('modalClose').focus()}
-function closeModal(){$('modalBack').classList.remove('open');document.body.style.overflow=''}
-$('modalClose').addEventListener('click',closeModal);$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+let modalTrigger=null;
+function modal(title,eyebrow,body){if(!$('modalBack').classList.contains('open'))modalTrigger=document.activeElement;$('modalTitle').textContent=title;$('modalEyebrow').textContent=eyebrow;$('modalBody').innerHTML=body;$('modalBack').classList.add('open');document.body.style.overflow='hidden';iconify();$('modalClose').focus()}
+function closeModal(){if(!$('modalBack').classList.contains('open'))return;$('modalBack').classList.remove('open');document.body.style.overflow='';if(modalTrigger?.isConnected)modalTrigger.focus();else $('mainContent').focus();modalTrigger=null}
+$('modalClose').addEventListener('click',closeModal);$('modalBack').addEventListener('click',e=>{if(e.target===$('modalBack'))closeModal()});document.addEventListener('keydown',e=>{if(!$('modalBack').classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();closeModal();return}if(e.key!=='Tab')return;const items=[...$('modalBack').querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),[tabindex="0"]')].filter(el=>el.getClientRects().length);if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&(document.activeElement===first||!items.includes(document.activeElement))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(document.activeElement===last||!items.includes(document.activeElement))){e.preventDefault();first.focus()}});
 function uniModal(id){const u=universities.find(x=>x.id===id);if(!u)return;modal(u.name,'УНІВЕРСИТЕТ · '+u.city,expandedUniversity(u))}
 function specModal(name){const s=specs.find(x=>x[0]===name);if(!s)return;const list=universities.filter(u=>u.fields.includes(name));modal(s[0],'НАПРЯМ НАВЧАННЯ','<p>'+safe(s[2])+'</p><div class="minirow"><b>Можливі професії</b><span>'+safe(s[3])+'</span></div><h3>Де досліджувати цей напрям?</h3>'+list.slice(0,8).map(u=>'<div class="minirow"><span>'+safe(u.name)+'</span><button class="textbtn" data-university="'+u.id+'">Відкрити <span data-icon="arrow" data-icon-size="16"></span></button></div>').join('')+'<p>Конкретні спеціальності та навчальні програми перевіряй в актуальних правилах прийому закладів.</p><button class="btn" data-spec-search="'+safe(name)+'">Показати заклади у каталозі <span data-icon="arrow" data-icon-size="16"></span></button>')}
-document.addEventListener('click',e=>{let b=e.target.closest('[data-fav]');if(b){const id=Number(b.dataset.fav);state.favorites=state.favorites.includes(id)?state.favorites.filter(i=>i!==id):[...state.favorites,id];save();render();toast('Список обраних оновлено');return}b=e.target.closest('[data-university]');if(b){uniModal(Number(b.dataset.university));return}b=e.target.closest('[data-spec]');if(b){specModal(b.dataset.spec);return}b=e.target.closest('[data-modal-fav]');if(b){const id=Number(b.dataset.modalFav);state.favorites=state.favorites.includes(id)?state.favorites.filter(i=>i!==id):[...state.favorites,id];save();render();uniModal(id);return}b=e.target.closest('[data-spec-search]');if(b){$('filterField').value=b.dataset.specSearch;closeModal();navigate('universities');return}});
-$('tasks').addEventListener('change',e=>{if(e.target.matches('[data-task]')){const n=Number(e.target.dataset.task);state.done=e.target.checked?[...new Set([...state.done,n])]:state.done.filter(x=>x!==n);save();renderTasks();if(typeof renderDashboard==='function')renderDashboard()}});
+document.addEventListener('click',e=>{let b=e.target.closest('[data-fav]');if(b){const id=Number(b.dataset.fav);const favorites=state.favorites.includes(id)?state.favorites.filter(i=>i!==id):[...state.favorites,id];if(!save({...state,favorites}))return;render();toast('Список обраних оновлено');return}b=e.target.closest('[data-university]');if(b){uniModal(Number(b.dataset.university));return}b=e.target.closest('[data-spec]');if(b){specModal(b.dataset.spec);return}b=e.target.closest('[data-modal-fav]');if(b){const id=Number(b.dataset.modalFav);const favorites=state.favorites.includes(id)?state.favorites.filter(i=>i!==id):[...state.favorites,id];if(!save({...state,favorites}))return;render();uniModal(id);return}b=e.target.closest('[data-spec-search]');if(b){$('search').value='';$('city').value='';$('filterSaved').value='';$('filterField').value=b.dataset.specSearch;closeModal();navigate('universities');return}});
+$('tasks').addEventListener('change',e=>{if(e.target.matches('[data-task]')){const n=Number(e.target.dataset.task);const done=e.target.checked?[...new Set([...state.done,n])]:state.done.filter(x=>x!==n);save({...state,done});renderTasks();if(typeof renderDashboard==='function')renderDashboard()}});
 $('search').addEventListener('input',renderCards);['city','filterField','filterSaved'].forEach(id=>$(id).addEventListener('change',renderCards));
-$('profileForm').addEventListener('submit',e=>{e.preventDefault();state.name=$('myName').value.trim().slice(0,40);state.grade=$('myGrade').value;state.goal=$('myGoal').value;if(save()){render();if(typeof showProfileTab==='function')showProfileTab('overview');toast('Профіль збережено')}});
+$('profileForm').addEventListener('submit',e=>{e.preventDefault();const next={...state,name:$('myName').value.trim().slice(0,40),grade:$('myGrade').value,goal:$('myGoal').value};if(save(next)){render();if(typeof showProfileTab==='function')showProfileTab('overview');toast('Профіль збережено')}});
 $('exportProfile').addEventListener('click',exportBackup);
 $('importProfile').addEventListener('click',()=>$('importFile').click());
 $('importFile').addEventListener('change',async e=>{
  const file=e.target.files?.[0];e.target.value='';if(!file)return;
- if(file.size>50000){toast('Файл завеликий');return}
+ if(file.size>512*1024){toast('Файл завеликий');return}
  try{
   const parsed=JSON.parse(await file.text());
-  if(parsed.format&&parsed.format!=='vstupay-backup')throw Error('Невідомий формат');
+  if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw Error('Неправильний формат');
+  if('format' in parsed&&(parsed.format!=='vstupay-backup'||parsed.version!==1))throw Error('Невідомий формат або версія');
+  const data=parsed.format==='vstupay-backup'?parsed.data:parsed;
+  if(!data||typeof data!=='object'||Array.isArray(data)||!['favorites','done','name','grade','goal','sessions','weeklyGoal'].some(k=>Object.prototype.hasOwnProperty.call(data,k)))throw Error('Немає даних профілю');
   const incoming=cleanImported(parsed);
   if(!confirm('Замінити поточний профіль даними з резервної копії?'))return;
-  state=incoming;
-  if(typeof normalizeStudyEntries==='function')state.sessions=normalizeStudyEntries(state.sessions);
-  if(save()){fillInputs();render();if(typeof showProfileTab==='function')showProfileTab('overview');toast('Профіль відновлено')}
+  if(typeof normalizeStudyEntries==='function')incoming.sessions=normalizeStudyEntries(incoming.sessions);
+  if(save(incoming)){fillInputs();render();if(typeof showProfileTab==='function')showProfileTab('overview');toast('Профіль відновлено')}
  }catch(err){toast('Не вдалося прочитати резервну копію')}
 });
-$('resetProfile').addEventListener('click',()=>{if(!confirm('Видалити локальний профіль, план і обрані університети?'))return;state={favorites:[],done:[],name:'',grade:'',goal:'',sessions:[],weeklyGoal:5};save();fillInputs();render();toast('Дані очищено')});
+$('resetProfile').addEventListener('click',()=>{if(!confirm('Видалити локальний профіль, план і обрані університети?'))return;if(save({favorites:[],done:[],name:'',grade:'',goal:'',sessions:[],weeklyGoal:5})){fillInputs();render();toast('Дані очищено')}});
 function fillInputs(){$('myName').value=state.name||'';$('myGrade').value=state.grade||'';$('myGoal').value=state.goal||''}
 [...new Set(universities.map(u=>u.city))].sort().forEach(c=>$('city').add(new Option(c,c)));
 specs.forEach(s=>{$('filterField').add(new Option(s[0],s[0]));$('myGoal').add(new Option(s[0],s[0]))});
 $('specialtiesGrid').innerHTML=specs.map(s=>'<button class="spec" data-spec="'+safe(s[0])+'"><span class="specicon">'+iconSvg(specIcons[s[0]],30)+'</span><h3>'+safe(s[0])+'</h3><p>'+safe(s[2])+'</p><b>Детальніше <span data-icon="arrow" data-icon-size="16"></span></b></button>').join('');
-$('countAll').textContent=universities.length;fillInputs();iconify();navigate(viewNames[location.hash.slice(1)]?location.hash.slice(1):'home');
-</script><script src="cabinet.js?v=20261209-3" defer></script></body></html>
+try{state=cleanImported(state)}catch{state=cleanImported({})}
+$('countAll').textContent=universities.length;fillInputs();iconify();navigate(isView(location.hash.slice(1))?location.hash.slice(1):'home','replace');
+</script><script src="cabinet.js?v=20261211-1" defer></script></body></html>
